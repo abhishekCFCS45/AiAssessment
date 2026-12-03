@@ -71,7 +71,6 @@ export const UpcomingBillsScreen: React.FC = () => {
         title="Smart Bill Reminders"
         subtitle="Smart due date & bill alerts"
         onOpenAiAssistant={() => setAssistantVisible(true)}
-        showOfflineToggle
       />
 
       {isOffline ? <OfflineBanner /> : null}

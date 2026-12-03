@@ -26,7 +26,8 @@ export const INITIAL_UPCOMING_BILLS: UpcomingBill[] = [
     amount: 1850,
     status: 'Pending',
     lateFeeRisk: 150,
-    aiPatternNote: 'You usually pay your electricity bill between the 5th and 8th of every month.',
+    aiPatternNote:
+      'You usually pay your electricity bill between the 5th and 8th of every month.',
   },
   {
     id: 'bill-mob-1',
@@ -52,7 +53,8 @@ export const INITIAL_UPCOMING_BILLS: UpcomingBill[] = [
     amount: 450,
     status: 'Overdue',
     lateFeeRisk: 75,
-    aiPatternNote: 'Pack expires soon. Pay immediately to avoid channel interruption.',
+    aiPatternNote:
+      'Pack expires soon. Pay immediately to avoid channel interruption.',
   },
   {
     id: 'bill-bb-1',
@@ -78,7 +80,8 @@ export const INITIAL_UPCOMING_BILLS: UpcomingBill[] = [
     amount: 14250,
     status: 'Pending',
     lateFeeRisk: 750,
-    aiPatternNote: 'High late-fee risk. Paying full amount saves interest charges.',
+    aiPatternNote:
+      'High late-fee risk. Paying full amount saves interest charges.',
   },
 ];
 
@@ -99,7 +102,8 @@ export const INITIAL_NOTIFICATIONS: AppNotification[] = [
     id: 'notif-1',
     type: 'ai_recommendation',
     title: 'AI Smart Reminder',
-    message: 'Electricity Bill Due in 3 Days (₹1,850). Pay Now to avoid ₹150 late fees.',
+    message:
+      'Electricity Bill Due in 3 Days (₹1,850). Pay Now to avoid ₹150 late fees.',
     timestamp: '10 mins ago',
     read: false,
     billId: 'bill-elec-1',
@@ -108,7 +112,8 @@ export const INITIAL_NOTIFICATIONS: AppNotification[] = [
     id: 'notif-2',
     type: 'late_warning',
     title: 'Late Payment Warning',
-    message: 'DTH Bill (₹450) was due on 06 Aug. Pay now to avoid service interruption.',
+    message:
+      'DTH Bill (₹450) was due on 06 Aug. Pay now to avoid service interruption.',
     timestamp: '2 hours ago',
     read: false,
     billId: 'bill-dth-1',
@@ -139,14 +144,44 @@ const CATEGORIES: Array<{
   provider: string;
   baseAmount: number;
 }> = [
-  { category: 'Electricity', title: 'Electricity Bill', provider: 'Tata Power', baseAmount: 1850 },
-  { category: 'Mobile', title: 'Mobile Recharge', provider: 'Jio Postpaid', baseAmount: 799 },
-  { category: 'DTH', title: 'DTH Bill', provider: 'Tata Play', baseAmount: 450 },
-  { category: 'Broadband', title: 'Broadband Bill', provider: 'Airtel Xstream', baseAmount: 1179 },
-  { category: 'CreditCard', title: 'Credit Card Bill', provider: 'HDFC Regalia', baseAmount: 12400 },
+  {
+    category: 'Electricity',
+    title: 'Electricity Bill',
+    provider: 'Tata Power',
+    baseAmount: 1850,
+  },
+  {
+    category: 'Mobile',
+    title: 'Mobile Recharge',
+    provider: 'Jio Postpaid',
+    baseAmount: 799,
+  },
+  {
+    category: 'DTH',
+    title: 'DTH Bill',
+    provider: 'Tata Play',
+    baseAmount: 450,
+  },
+  {
+    category: 'Broadband',
+    title: 'Broadband Bill',
+    provider: 'Airtel Xstream',
+    baseAmount: 1179,
+  },
+  {
+    category: 'CreditCard',
+    title: 'Credit Card Bill',
+    provider: 'HDFC Regalia',
+    baseAmount: 12400,
+  },
 ];
 
-const PAYMENT_METHODS = ['UPI (Paytm)', 'UPI Lite', 'Debit Card', 'Net Banking'];
+const PAYMENT_METHODS = [
+  'UPI (Paytm)',
+  'UPI Lite',
+  'Debit Card',
+  'Net Banking',
+];
 
 /**
  * Generates 520+ bill history records to simulate the production scenario
@@ -192,4 +227,5 @@ export function generateDummyBillHistory(count = 520): BillHistoryItem[] {
   return items;
 }
 
-export const DUMMY_BILL_HISTORY: BillHistoryItem[] = generateDummyBillHistory(520);
+export const DUMMY_BILL_HISTORY: BillHistoryItem[] =
+  generateDummyBillHistory(520);
