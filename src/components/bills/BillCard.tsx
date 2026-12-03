@@ -64,20 +64,16 @@ export const BillCard: React.FC<BillCardProps> = React.memo(
               ₹{bill.amount.toLocaleString('en-IN')}
             </Text>
 
-            <TouchableOpacity
-              style={[styles.payBtn, isPaid && styles.paidBtn]}
-              onPress={onPayNow}
-              disabled={isPaid}
-              activeOpacity={0.85}>
-              <Text
-                style={[
-                  typography.caption,
-                  styles.payBtnText,
-                  isPaid && styles.paidBtnText,
-                ]}>
-                {isPaid ? 'Paid' : 'Pay Now'}
-              </Text>
-            </TouchableOpacity>
+            {!isPaid ? (
+              <TouchableOpacity
+                style={styles.payBtn}
+                onPress={onPayNow}
+                activeOpacity={0.85}>
+                <Text style={[typography.caption, styles.payBtnText]}>
+                  Pay Now
+                </Text>
+              </TouchableOpacity>
+            ) : null}
           </View>
         </View>
       </TouchableOpacity>
@@ -121,6 +117,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.textPrimary,
+    fontWeight: '500',
     flex: 1,
   },
   provider: {
