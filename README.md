@@ -1,97 +1,98 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# AI-Powered Bill Reminder & Payment Module (React Native)
 
-# Getting Started
+A production-structured React Native (TypeScript) module for an AI-powered Bill Reminder & Payment experience, covering Electricity, Mobile Recharge, DTH, Broadband, and Credit Card bills.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## Tech Stack
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- **Framework**: React Native + TypeScript
+- **Navigation**: React Navigation (Bottom Tabs + Native Stack with `fade` transitions)
+- **State Management**: Redux Toolkit (`billsSlice`)
+- **Data Fetching & Caching**: TanStack React Query (`staleTime` / `gcTime` + `useInfiniteQuery`)
+- **Offline Storage & Connectivity**: `@react-native-async-storage/async-storage` + `@react-native-community/netinfo`
+- **Icons**: `lucide-react-native`
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+---
 
-```sh
-# Using npm
-npm start
+## Folder Structure
 
-# OR using Yarn
-yarn start
+```text
+src/
+├── components/
+│   ├── assistant/       # AiAssistantModal (Bonus Scenario)
+│   ├── bills/           # AiRecommendationCard, BillCard, BillHistoryRow, NotificationCard
+│   └── common/          # BillIcon, HeaderBar, OfflineBanner, StatusBadge
+├── data/                # Static dummyData + 520+ bill history generator
+├── hooks/               # React Query hooks (useUpcomingBills, useBillHistory, useAiRecommendation)
+├── navigation/          # AppNavigator (Bottom Tabs + Stack)
+├── screens/             # UpcomingBillsScreen, BillHistoryScreen, ReminderDetailsScreen, NotificationsScreen, PaymentSuccessScreen
+├── services/            # billApiService (simulated API), storageService (AsyncStorage)
+├── store/               # Redux Toolkit store & billsSlice
+├── theme/               # colors, typography, spacing, radius
+└── types/               # TypeScript interfaces
 ```
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
+## How to Run
 
 ```sh
-# Using npm
+# Install dependencies
+npm install
+
+# Run on Android
 npm run android
 
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+# Run on iOS
 npm run ios
 
-# OR using Yarn
-yarn ios
+# Build Android Release Bundle (.aab) and open output folder
+npm run bundle:android
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Assessment Documentation
 
-## Step 3: Modify your app
+### 1. UI Development & Navigation
 
-Now that you have successfully run the app, let's make changes!
+- **Upcoming Bills Screen (Dashboard)**: Displays the AI Smart Reminder card (`Electricity Bill Due in 3 Days`, `Amount: ₹1,850`, `Pay Now to avoid late fees.`), upcoming bills across all 5 categories, and one-click **Pay Now**.
+- **Bill History Screen**: Displays 520+ payment records with category filtering, infinite-scroll pagination, and clickable bill details.
+- **Reminder Details Screen**: Shows bill summary, AI pattern insight, late payment warning, and one-click payment.
+- **Notifications Screen**: Displays due date reminders, late payment warnings, and AI-generated recommendations with unread badges.
+- **Payment Success Screen**: Green confirmation screen with transaction ID and receipt summary.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### 2. API Integration & Error Handling
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+- Uses React Query (`useUpcomingBills`, `useAiRecommendation`, `useBillHistory`) backed by `billApiService` and static `dummyData`.
+- Handles loading states with `ActivityIndicator`, API/offline errors with a user-friendly message and **Retry** button, and supports pull-to-refresh.
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### 3. Performance Optimization (500+ Bill Records)
 
-## Congratulations! :tada:
+- **Virtualized List**: Uses `FlatList` with `getItemLayout`, `initialNumToRender={12}`, `maxToRenderPerBatch={15}`, `windowSize={7}`, and `removeClippedSubviews`.
+- **Pagination**: Loads 25 records per page via `useInfiniteQuery` (`onEndReached`).
+- **Caching**: Configures `staleTime` (5–10 mins) and `gcTime` so switching tabs does not re-fetch data.
 
-You've successfully run and modified your React Native App. :partying_face:
+### 4. State Management Strategy
 
-### Now what?
+- **Local Component State**: UI-only state such as modal visibility, filter chips, chat input, and typing indicator.
+- **Redux Toolkit**: Shared app state including `paidBillIds`, `recentPayments`, `notifications`, `isOffline`, and `aiChatMessages`.
+- **AsyncStorage**: Persists upcoming bills, AI recommendations, and recent bill history for offline access when `NetInfo` detects no internet.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### 5. AI-Assisted Development & Verification
 
-# Troubleshooting
+- Used AI tooling to scaffold modular TypeScript components, interfaces, and `FlatList` performance optimizations.
+- Verified code quality with `npx tsc --noEmit` (0 TypeScript errors) and tested offline mode, keyboard handling, and pagination.
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+---
 
-# Learn More
+## Screenshots
 
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- Home Dashboard (AI Smart Reminder + Upcoming Bills)
+- Bill Details & Late Payment Warning
+- Payment Success Screen
+- Bill History + Category Filter
+- Notifications (Unread Alerts)
+- AI Bill Assistant
+- Offline Mode Banner
