@@ -48,9 +48,9 @@ const MainTabs: React.FC = () => {
         tabBarStyle: {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
-          height: 60 + insets.bottom,
-          paddingBottom: Math.max(insets.bottom, 8),
-          paddingTop: 6,
+          height: 76 + insets.bottom,
+          paddingBottom: Math.max(insets.bottom, 16),
+          paddingTop: 10,
         },
       }}>
       <Tab.Screen

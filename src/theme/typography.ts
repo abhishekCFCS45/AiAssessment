@@ -1,16 +1,7 @@
-import { Platform, TextStyle } from 'react-native';
+import { TextStyle } from 'react-native';
 
-const fontFamilyRegular = Platform.select({
-  ios: 'System',
-  android: 'Roboto',
-  default: 'System',
-});
-
-const fontFamilyMono = Platform.select({
-  ios: 'Menlo',
-  android: 'monospace',
-  default: 'monospace',
-});
+const fontFamilyRegular = 'Geist';
+const fontFamilyMono = 'GeistMono';
 
 export const typography: Record<string, TextStyle> = {
   h1: {

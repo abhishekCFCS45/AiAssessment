@@ -51,7 +51,7 @@ export const ReminderDetailsScreen: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
+    <SafeAreaView style={styles.safeArea} edges={['top']}>
       <View style={styles.header}>
         <TouchableOpacity
           onPress={() => navigation.goBack()}
@@ -190,21 +190,25 @@ export const ReminderDetailsScreen: React.FC = () => {
       </ScrollView>
 
       {!isPaid ? (
-        <View style={styles.footer}>
-          <View style={styles.footerAmount}>
-            <Text style={[typography.small, styles.footerLabel]}>Total</Text>
-            <Text style={[typography.h2, styles.footerValue]}>
-              ₹{bill.amount.toLocaleString('en-IN')}
-            </Text>
+        <SafeAreaView edges={['bottom']} style={styles.footerSafeArea}>
+          <View style={styles.footer}>
+            <View style={styles.footerAmount}>
+              <Text style={[typography.small, styles.footerLabel]}>Total</Text>
+              <Text style={[typography.h2, styles.footerValue]}>
+                ₹{bill.amount.toLocaleString('en-IN')}
+              </Text>
+            </View>
+            <TouchableOpacity
+              style={styles.payButton}
+              onPress={handlePayNow}
+              activeOpacity={0.85}>
+              <Text style={[typography.h3, styles.payButtonText]}>Pay Now</Text>
+            </TouchableOpacity>
           </View>
-          <TouchableOpacity
-            style={styles.payButton}
-            onPress={handlePayNow}
-            activeOpacity={0.85}>
-            <Text style={[typography.h3, styles.payButtonText]}>Pay Now</Text>
-          </TouchableOpacity>
-        </View>
-      ) : null}
+        </SafeAreaView>
+      ) : (
+        <SafeAreaView edges={['bottom']} style={styles.paidBottomSafeArea} />
+      )}
     </SafeAreaView>
   );
 };
@@ -401,10 +405,17 @@ const styles = StyleSheet.create({
   securityText: {
     color: colors.textMuted,
   },
+  footerSafeArea: {
+    backgroundColor: colors.surface,
+  },
+  paidBottomSafeArea: {
+    backgroundColor: colors.background,
+  },
   footer: {
     backgroundColor: colors.surface,
     paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.xl,
     borderTopWidth: 1,
     borderTopColor: colors.border,
     flexDirection: 'row',
