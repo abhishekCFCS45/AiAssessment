@@ -47,7 +47,7 @@ npm run android
 # Run on iOS
 npm run ios
 
-# Build Android Release Bundle (.aab) and open output folder
+# Build Android Release APK (.apk) and open output folder
 npm run bundle:android
 ```
 
